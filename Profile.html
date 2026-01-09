@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หน้าเลือกเกม | งานวันเด็ก</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================== ข้อความด้านบน ================== */
+.title-top{
+    position:fixed;
+    top:20px;
+    width:100%;
+    text-align:center;
+    font-size:48px;
+    font-weight:900;
+    color:#fff;
+    text-shadow:3px 3px #0288d1,-2px -2px #81d4fa,0 0 20px #fff;
+    letter-spacing:2px;
+    z-index:10;
+}
+
+/* ข้อความมุมขวาล่าง */
+.watermark{
+    position:fixed;
+    bottom:15px;
+    right:20px;
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    opacity:0.9;
+    text-shadow:2px 2px #0d47a1;
+    z-index:10;
+}
+
+/* ================== พื้นหลัง ================== */
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Sarabun', sans-serif;
+    background: linear-gradient(180deg, #81d4fa, #4fc3f7, #29b6f6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* เมฆลอย */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:200%;
+    height:100%;
+    background:url(DEKKKK.jpg);
+    opacity:0.2;
+    animation:cloud 60s linear infinite;
+}
+
+@keyframes cloud{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+}
+
+/* ================== กล่องกลาง ================== */
+.container{
+    position:relative;
+    z-index:1;
+    background:#ffffffdd;
+    padding:45px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    text-align:center;
+    border:6px solid #4fc3f7;
+}
+
+h1{
+    font-size:42px;
+    color:#0288d1;
+    margin-bottom:30px;
+    text-shadow:2px 2px #b3e5fc;
+}
+
+/* ================== ปุ่ม ================== */
+.btn{
+    width:300px;
+    padding:20px;
+    margin:18px auto;
+    display:block;
+    font-size:24px;
+    font-weight:bold;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background: linear-gradient(135deg,#ffeb3b,#ffc107);
+    color:#4e342e;
+    box-shadow:0 10px 0 #f9a825, 0 18px 25px rgba(0,0,0,0.25);
+    transition:0.15s;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* กดปุ่ม */
+.btn:active{
+    box-shadow:0 5px 0 #f9a825;
+    transform: translateY(5px);
+}
+
+/* ปุ่มเกมที่ 2 */
+.btn.game2{
+    background: linear-gradient(135deg,#b2ff59,#76ff03);
+    box-shadow:0 10px 0 #64dd17, 0 18px 25px rgba(0,0,0,0.25);
+}
+.btn.game2:active{
+    box-shadow:0 5px 0 #64dd17;
+}
+
+/* ปุ่มกลับหน้าหลัก */
+.back{
+    background: linear-gradient(135deg,#ff8a80,#ff5252);
+    box-shadow:0 10px 0 #e53935, 0 18px 25px rgba(0,0,0,0.25);
+    margin-top:30px;
+}
+.back:active{
+    box-shadow:0 5px 0 #e53935;
+}
+
+/* เด้งเบาๆ */
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="title-top">🎈 วันเด็ก 2569 🎈</div>
+<div class="watermark">วิทยาลัยเทคนิคนครสวรรค์ แผนกวิชาคอมพิวเตอร์</div>
+
+<div class="container">
+    <h1>🎮 เลือกเกม</h1>
+
+    <button class="btn" onclick="location.href='game1.html'">เกมตอบคำถามคอมพิวเตอร์</button>
+    <button class="btn game2" onclick="location.href='game2.html'">เกมพิมพ์ไวไฟแลบ</button>
+
+</div>
+
+</body>
+</html>

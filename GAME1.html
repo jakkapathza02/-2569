@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมฝึกทักษะงานวันเด็ก - Computer Quiz</title>
+    <style>
+        /* ปุ่มกลับหน้าหลัก */
+/* ปุ่มกลับหน้าหลัก แบบเรียบ */
+.home-btn{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 22px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Sarabun', sans-serif;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  color: #e53935;
+  border: 2px solid #e53935;
+  z-index: 5000;
+  transition: 0.2s ease;
+}
+
+/* เมาส์ชี้ */
+.home-btn:hover{
+  background: #e53935;
+  color: white;
+}
+
+/* ตอนกด */
+.home-btn:active{
+  transform: scale(0.95);
+}
+
+
+.home-btn:active{
+  box-shadow: 0 4px 0 #e53935;
+  transform: translateY(4px);
+}
+
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* พื้นหลังรูปภาพแนวเทคโนโลยีคอมพิวเตอร์ */
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 30px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            color: #FFD700; /* สีทองให้ดูเด่นสำหรับงานวันเด็ก */
+            text-align: center;
+            width: 100%;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            color: #333;
+            margin-top: 50px;
+        }
+
+        .progress {
+            font-size: 1rem;
+            color: #2980b9;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            line-height: 1.5;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        button:hover {
+            background: #2980b9;
+            color: white;
+            border-color: #2980b9;
+            transform: scale(1.02);
+        }
+
+        #score-area { display: none; }
+
+        .score-num {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        .btn-restart {
+            background: #2980b9;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            margin-top: 20px;
+            width: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-title">เกมฝึกทักษะงานวันเด็ก</div>
+
+<div class="quiz-container" id="quiz">
+    <div id="quiz-area">
+        <div class="progress" id="progress">ข้อที่ 1 / 5</div>
+        <div class="question" id="question">กำลังโหลด...</div>
+        <div class="options" id="options"></div>
+    </div>
+    
+    <div id="score-area">
+        <h2 style="margin:0">เก่งมากเด็กๆ!</h2>
+        <p>คะแนนที่ทำได้คือ</p>
+        <div class="score-num" id="score-text">0 / 5</div>
+        <button class="btn-restart" onclick="location.reload()">เริ่มเล่นอีกครั้ง</button>
+    </div>
+</div>
+
+<script>
+    // คลังคำถาม 15 ข้อ
+    const questionPool = [
+        { q: "ส่วนประกอบใดเปรียบเสมือน 'สมอง' ของคอมพิวเตอร์?", a: "CPU", options: ["RAM", "จอภาพ", "CPU", "เมาส์"] },
+        { q: "ปุ่มลัดใดใช้สำหรับ 'วาง' (Paste) ข้อมูล?", a: "Ctrl + V", options: ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + Z"] },
+        { q: "อุปกรณ์ใดใช้สำหรับพิมพ์ตัวอักษร?", a: "คีย์บอร์ด", options: ["เมาส์", "คีย์บอร์ด", "ลำโพง", "จอภาพ"] },
+        { q: "ถ้าต้องการเลือกสิ่งต่างๆ บนหน้าจอ ต้องใช้อุปกรณ์ใด?", a: "เมาส์", options: ["เมาส์", "คีย์บอร์ด", "หูฟัง", "ไมโครโฟน"] },
+        { q: "ไฟล์รูปภาพมักจะมีนามสกุลไฟล์ตามข้อใด?", a: ".jpg", options: [".mp3", ".exe", ".jpg", ".txt"] },
+        { q: "อุปกรณ์ใดทำหน้าที่แสดงผลภาพให้เรามองเห็น?", a: "จอภาพ", options: ["จอภาพ", "เคส", "ลำโพง", "คีย์บอร์ด"] },
+        { q: "เว็บไซต์สำหรับค้นหาข้อมูลที่ยอดนิยมที่สุดคือ?", a: "Google", options: ["Facebook", "Google", "Youtube", "Line"] },
+        { q: "สัญลักษณ์เครื่องหมาย @ ใช้สำหรับอะไร?", a: "อีเมล", options: ["เบอร์โทรศัพท์", "ที่อยู่", "อีเมล", "ราคา"] },
+        { q: "อุปกรณ์ใดใช้เก็บข้อมูลถาวรในคอมพิวเตอร์?", a: "ฮาร์ดดิสก์", options: ["เมาส์", "จอภาพ", "ฮาร์ดดิสก์", "ลำโพง"] },
+        { q: "เราควรพักสายตาทุกกี่นาทีเมื่อใช้คอมพิวเตอร์?", a: "20 นาที", options: ["5 นาที", "20 นาที", "60 นาที", "ไม่จำเป็นต้องพัก"] },
+        { q: "ข้อใดคือชื่อของหุ่นยนต์ปัญญาประดิษฐ์?", a: "AI", options: ["CPU", "AI", "RAM", "Wi-Fi"] },
+        { q: "โปรแกรมใดใช้สำหรับวาดรูปเบื้องต้น?", a: "Paint", options: ["Paint", "Excel", "Word", "Calculator"] },
+        { q: "อุปกรณ์ใดใช้สำหรับฟังเสียงจากคอมพิวเตอร์?", a: "ลำโพง", options: ["เมาส์", "ลำโพง", "คีย์บอร์ด", "จอภาพ"] },
+        { q: "Wi-Fi คือเทคโนโลยีสำหรับอะไร?", a: "อินเทอร์เน็ตไร้สาย", options: ["พิมพ์งาน", "อินเทอร์เน็ตไร้สาย", "วาดรูป", "ทำความสะอาดเครื่อง"] },
+        { q: "ปุ่มลัดใดใช้สำหรับ 'บันทึก' (Save) งาน?", a: "Ctrl + S", options: ["Ctrl + P", "Ctrl + S", "Ctrl + N", "Ctrl + O"] }
+    ];
+
+    let currentQuestions = [];
+    let currentIdx = 0;
+    let score = 0;
+
+    function start() {
+        // สุ่มเลือก 5 ข้อจาก 15 ข้อ
+        currentQuestions = [...questionPool].sort(() => 0.5 - Math.random()).slice(0, 5);
+        render();
+    }
+
+    function render() {
+        const item = currentQuestions[currentIdx];
+        document.getElementById("progress").innerText = `ข้อที่ ${currentIdx + 1} / 5`;
+        document.getElementById("question").innerText = item.q;
+        
+        const optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+        
+        const shuffledOptions = [...item.options].sort(() => 0.5 - Math.random());
+        shuffledOptions.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.innerText = opt;
+            btn.onclick = () => {
+                if(opt === item.a) score++;
+                currentIdx++;
+                if(currentIdx < 5) render(); else finish();
+            };
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function finish() {
+        document.getElementById("quiz-area").style.display = "none";
+        document.getElementById("score-area").style.display = "block";
+        document.getElementById("score-text").innerText = `${score} / 5`;
+    }
+
+    start();
+</script>
+
+</body>
+<button class="home-btn" onclick="location.href='Profile.html'">
+⬅ กลับหน้าหลัก
+</button>
+
+</html>

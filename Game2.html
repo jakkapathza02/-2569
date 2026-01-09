@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกมพิมพ์ไวไฟแลบ - วันเด็ก 2569</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    /* ปุ่มกลับหน้าหลัก */
+/* ปุ่มกลับหน้าหลัก แบบเรียบ */
+.home-btn{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 22px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Sarabun', sans-serif;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  color: #e53935;
+  border: 2px solid #e53935;
+  z-index: 5000;
+  transition: 0.2s ease;
+}
+
+/* เมาส์ชี้ */
+.home-btn:hover{
+  background: #e53935;
+  color: white;
+}
+
+/* ตอนกด */
+.home-btn:active{
+  transform: scale(0.95);
+}
+
+
+.home-btn:hover{
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.home-btn:active{
+  box-shadow: 0 4px 0 #e53935;
+  transform: translateY(4px);
+}
+
+    body {
+      box-sizing: border-box;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Sarabun', sans-serif;
+    }
+
+    .game-wrapper {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .game-container {
+      background: white;
+      border-radius: 30px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .game-header {
+      margin-bottom: 30px;
+    }
+
+    .game-title {
+      font-size: 2.5em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 5px;
+    }
+
+    .game-subtitle {
+      font-size: 1.2em;
+      color: #666;
+      font-weight: 600;
+    }
+
+    .instruction {
+      font-size: 1.1em;
+      color: #555;
+      margin-bottom: 25px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .word-display {
+      font-size: 3.5em;
+      font-weight: 800;
+      color: #667eea;
+      margin: 30px 0;
+      min-height: 80px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 25px;
+      gap: 20px;
+    }
+
+    .stat-box {
+      flex: 1;
+      padding: 15px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+    }
+
+    .stat-box.time {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+
+    .stat-label {
+      font-size: 0.9em;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 2em;
+      font-weight: 800;
+    }
+
+    .input-container {
+      margin-bottom: 25px;
+    }
+
+    .game-input {
+      width: 100%;
+      padding: 20px;
+      font-size: 1.5em;
+      font-family: 'Sarabun', sans-serif;
+      border: 3px solid #667eea;
+      border-radius: 15px;
+      text-align: center;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .game-input:focus {
+      border-color: #764ba2;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+      transform: scale(1.02);
+    }
+
+    .game-input:disabled {
+      background: #f0f0f0;
+      cursor: not-allowed;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 15px;
+    }
+
+    .game-button {
+      flex: 1;
+      padding: 18px 35px;
+      font-size: 1.3em;
+      font-weight: 700;
+      font-family: 'Sarabun', sans-serif;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .start-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .start-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .restart-button {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      display: none;
+    }
+
+    .restart-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(240, 147, 251, 0.4);
+    }
+
+    .game-button:active {
+      transform: translateY(0);
+    }
+
+    .game-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .result-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-content {
+      background: white;
+      padding: 50px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-emoji {
+      font-size: 5em;
+      margin-bottom: 20px;
+    }
+
+    .result-title {
+      font-size: 2.5em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+
+    .result-score {
+      font-size: 4em;
+      font-weight: 800;
+      color: #f5576c;
+      margin: 20px 0;
+    }
+
+    .result-message {
+      font-size: 1.3em;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .correct-feedback {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3em;
+      font-weight: 800;
+      color: #4caf50;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      animation: popFeedback 0.6s ease;
+    }
+
+    @keyframes popFeedback {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .high-score-table {
+      width: 100%;
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .high-score-title {
+      font-size: 1.5em;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .score-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      margin-bottom: 8px;
+      background: white;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+
+    .score-item.top-score {
+      border-left-color: #ffd700;
+      background: linear-gradient(90deg, #fff9e6 0%, white 100%);
+    }
+
+    .score-rank {
+      font-weight: 800;
+      font-size: 1.2em;
+      color: #667eea;
+      min-width: 35px;
+    }
+
+    .score-name {
+      flex: 1;
+      font-weight: 600;
+      color: #333;
+      padding: 0 15px;
+    }
+
+    .score-points {
+      font-weight: 800;
+      font-size: 1.3em;
+      color: #f5576c;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(102, 126, 234, 0.3);
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .clear-score-button {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      width: 35px;
+      height: 35px;
+      background: rgba(245, 87, 108, 0.8);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.75em;
+      color: white;
+      opacity: 0.3;
+      transition: all 0.3s ease;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-score-button:hover {
+      opacity: 1;
+      background: rgba(245, 87, 108, 1);
+      transform: scale(1.1);
+    }
+
+    .confirm-clear-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1001;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .confirm-clear-content {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: slideUp 0.3s ease;
+    }
+
+    .confirm-clear-title {
+      font-size: 1.8em;
+      font-weight: 800;
+      color: #f5576c;
+      margin-bottom: 15px;
+    }
+
+    .confirm-clear-message {
+      font-size: 1.1em;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .confirm-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-button {
+      flex: 1;
+      padding: 15px 25px;
+      font-size: 1.1em;
+      font-weight: 700;
+      font-family: 'Sarabun', sans-serif;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .confirm-yes {
+      background: linear-gradient(135deg, #f5576c 0%, #e74c3c 100%);
+      color: white;
+    }
+
+    .confirm-yes:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(132, 245, 87, 0.4);
+    }
+
+    .confirm-no {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    .confirm-no:hover {
+      background: #d0d0d0;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .game-container {
+        padding: 25px;
+      }
+
+      .game-title {
+        font-size: 2em;
+      }
+
+      .word-display {
+        font-size: 2.5em;
+      }
+
+      .game-input {
+        font-size: 1.2em;
+        padding: 15px;
+      }
+
+      .game-button {
+        font-size: 1.1em;
+        padding: 15px 25px;
+      }
+
+      .stats-container {
+        flex-direction: column;
+      }
+
+      .result-content {
+        padding: 30px;
+      }
+    }
+  </style>
+  
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="game-wrapper">
+   <div class="game-container">
+    <header class="game-header">
+     <h1 class="game-title" id="gameTitle">เกมพิมพ์ไวไฟแลบ</h1>
+     <p class="game-subtitle" id="gameSubtitle">วันเด็ก 2569</p>
+    </header>
+    <div class="instruction" id="instructionText">
+     พิมพ์คำที่เห็นแล้วกด Enter
+    </div>
+    <div class="word-display" id="wordDisplay">
+     กดปุ่มเริ่มเกม
+    </div>
+    <div class="stats-container">
+     <div class="stat-box time">
+      <div class="stat-label">
+       เวลาเหลือ
+      </div>
+      <div class="stat-value" id="timeDisplay">
+       30
+      </div>
+     </div>
+     <div class="stat-box">
+      <div class="stat-label">
+       คะแนน
+      </div>
+      <div class="stat-value" id="scoreDisplay">
+       0
+      </div>
+     </div>
+     <div class="stat-box" style="background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);">
+      <div class="stat-label">
+       🏆 สูงสุด
+      </div>
+      <div class="stat-value" id="highScoreDisplay">
+       0
+      </div>
+     </div>
+    </div>
+    <div class="input-container"><input type="text" class="game-input" id="gameInput" placeholder="พิมพ์คำที่นี่..." disabled autocomplete="off">
+    </div>
+    <div class="button-container"><button class="game-button start-button" id="startButton"> เริ่มเกม </button> <button class="game-button restart-button" id="restartButton"> เล่นอีกครั้ง </button>
+    </div>
+   </div>
+  </div>
+  <div class="result-modal" id="resultModal">
+   <div class="result-content">
+    <div class="result-emoji" id="resultEmoji">
+     🎉
+    </div>
+    <h2 class="result-title">หมดเวลา!</h2>
+    <div class="result-score" id="finalScore">
+     0
+    </div>
+    <p class="result-message" id="resultMessage">คะแนน<br>
+     ไปรับรางวัลได้เลย! 🎁</p>
+    <div id="nameInputContainer" style="margin: 25px 0; display: none;"><input type="text" id="playerNameInput" class="game-input" placeholder="ใส่ชื่อของคุณ..." maxlength="20" style="margin-bottom: 15px;"> <button class="game-button start-button" onclick="saveHighScore()" style="display: block; width: 100%;"> บันทึกคะแนน </button>
+    </div><button class="game-button restart-button" id="playAgainButton" onclick="closeModal()" style="display: block;"> <span id="restartButtonText2">เล่นอีกครั้ง</span> </button>
+    <div id="highScoreList" style="margin-top: 30px; text-align: left;"></div>
+   </div>
+  </div>
+  <div class="correct-feedback" id="correctFeedback">
+   ✅ ถูกต้อง!
+  </div><button class="clear-score-button" onclick="showConfirmClear()" title="ล้างคะแนนทั้งหมด">🗑️</button>
+  <div class="confirm-clear-modal" id="confirmClearModal">
+   <div class="confirm-clear-content">
+    <h2 class="confirm-clear-title">⚠️ ยืนยันการลบ</h2>
+    <p class="confirm-clear-message">คุณต้องการลบคะแนนสูงสุดทั้งหมดใช่หรือไม่?<br>
+     การกระทำนี้ไม่สามารถย้อนกลับได้</p>
+    <div class="confirm-buttons"><button class="confirm-button confirm-no" onclick="closeConfirmClear()">ยกเลิก</button> <button class="confirm-button confirm-yes" onclick="confirmClearScores()">ลบทั้งหมด</button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      game_title: "เกมพิมพ์ไวไฟแลบ",
+      game_subtitle: "วันเด็ก 2569",
+      instruction_text: "พิมพ์คำที่เห็นแล้วกด Enter",
+      start_button_text: "เริ่มเกม",
+      restart_button_text: "เล่นอีกครั้ง",
+      background_gradient_start: "#667eea",
+      background_gradient_middle: "#764ba2",
+      background_gradient_end: "#f093fb",
+      title_color: "#667eea",
+      word_color: "#667eea",
+      button_primary_color: "#667eea",
+      button_secondary_color: "#f093fb"
+    };
+
+    const words = [
+      "ฉลาดรอบรู้", "จิตอาสา", "พัฒนาชาติ", "วันเด็ก", "คอมพิวเตอร์",
+      "ความดี", "อนาคต", "เรียนรู้", "ซื่อสัตย์", "อดทน", "ร่าเริง",
+      "มีน้ำใจ", "สุขภาพดี", "ความสุข", "เพื่อนรัก","โรงเรียน","นักเรียน",
+      "วันเด็ก","เด็กดี","เด็กเก่ง","ความฝัน","การเรียน","โรงเรียน","ครู","เพื่อน",
+      "ความสุข","รอยยิ้ม","ความสามัคคี","มีวินัย","ซื่อสัตย์","จิตอาสา","ช่วยเหลือ",
+      "แบ่งปัน","การ์ตูน","ของขวัญ","กิจกรรม","เล่นสนุก","ความคิดดี","ตั้งใจเรียน","เด็กไทย"
+    ];
+
+    let score = 0;
+    let timeLeft = 30;
+    let gameActive = false;
+    let timerInterval = null;
+    let currentWord = "";
+    let highScores = [];
+    let currentHighScore = 0;
+    let isNewHighScore = false;
+
+    const wordDisplay = document.getElementById('wordDisplay');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const highScoreDisplay = document.getElementById('highScoreDisplay');
+    const gameInput = document.getElementById('gameInput');
+    const startButton = document.getElementById('startButton');
+    const restartButton = document.getElementById('restartButton');
+    const resultModal = document.getElementById('resultModal');
+    const finalScore = document.getElementById('finalScore');
+    const correctFeedback = document.getElementById('correctFeedback');
+    const nameInputContainer = document.getElementById('nameInputContainer');
+    const playerNameInput = document.getElementById('playerNameInput');
+    const playAgainButton = document.getElementById('playAgainButton');
+    const resultEmoji = document.getElementById('resultEmoji');
+    const resultMessage = document.getElementById('resultMessage');
+
+    // Initialize Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        highScores = data.sort((a, b) => b.score - a.score);
+        updateHighScoreDisplay();
+        displayHighScores();
+      }
+    };
+
+    async function initializeDataSDK() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+    }
+
+    function updateHighScoreDisplay() {
+      if (highScores.length > 0) {
+        currentHighScore = highScores[0].score;
+        highScoreDisplay.textContent = currentHighScore;
+      } else {
+        currentHighScore = 0;
+        highScoreDisplay.textContent = 0;
+      }
+    }
+
+    function displayHighScores() {
+      const highScoreList = document.getElementById('highScoreList');
+      
+      if (highScores.length === 0) {
+        highScoreList.innerHTML = '';
+        return;
+      }
+
+      const topScores = highScores.slice(0, 5);
+      
+      let html = '<div class="high-score-table"><div class="high-score-title">🏆 TOP 5 คะแนนสูงสุด</div>';
+      
+      topScores.forEach((scoreData, index) => {
+        const rank = index + 1;
+        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `${rank}.`;
+        const topClass = rank === 1 ? 'top-score' : '';
+        
+        html += `
+          <div class="score-item ${topClass}">
+            <span class="score-rank">${medal}</span>
+            <span class="score-name">${scoreData.player_name}</span>
+            <span class="score-points">${scoreData.score}</span>
+          </div>
+        `;
+      });
+      
+      html += '</div>';
+      highScoreList.innerHTML = html;
+    }
+
+    async function saveHighScore() {
+      const playerName = playerNameInput.value.trim();
+      
+      if (!playerName) {
+        playerNameInput.style.borderColor = '#f5576c';
+        playerNameInput.placeholder = 'กรุณาใส่ชื่อของคุณ!';
+        return;
+      }
+
+      if (highScores.length >= 999) {
+        resultMessage.innerHTML = '⚠️ ระบบบันทึกคะแนนเต็มแล้ว<br>ไม่สามารถบันทึกเพิ่มได้';
+        nameInputContainer.style.display = 'none';
+        playAgainButton.style.display = 'block';
+        return;
+      }
+
+      // Show loading
+      const saveButton = nameInputContainer.querySelector('.game-button');
+      saveButton.innerHTML = '<span class="loading-spinner"></span>';
+      saveButton.disabled = true;
+
+      const result = await window.dataSdk.create({
+        player_name: playerName,
+        score: score,
+        date: new Date().toISOString()
+      });
+
+      if (result.isOk) {
+        nameInputContainer.style.display = 'none';
+        playAgainButton.style.display = 'block';
+        resultMessage.innerHTML = `🎊 บันทึกคะแนนสำเร็จ!<br>คุณ ${playerName} ทำได้ ${score} คะแนน`;
+      } else {
+        saveButton.innerHTML = 'บันทึกคะแนน';
+        saveButton.disabled = false;
+        resultMessage.innerHTML = '❌ เกิดข้อผิดพลาด<br>กรุณาลองใหม่อีกครั้ง';
+      }
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 30;
+      gameActive = true;
+      
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+      
+      gameInput.disabled = false;
+      gameInput.value = '';
+      gameInput.focus();
+      
+      startButton.style.display = 'none';
+      restartButton.style.display = 'block';
+      
+      nextWord();
+      startTimer();
+    }
+
+    function nextWord() {
+      const randomIndex = Math.floor(Math.random() * words.length);
+      currentWord = words[randomIndex];
+      wordDisplay.textContent = currentWord;
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function checkWord() {
+      if (!gameActive) return;
+      
+      const userInput = gameInput.value.trim();
+      
+      if (userInput === currentWord) {
+        score++;
+        scoreDisplay.textContent = score;
+        
+        showCorrectFeedback();
+        
+        gameInput.value = '';
+        nextWord();
+      }
+    }
+
+    function showCorrectFeedback() {
+      correctFeedback.style.animation = 'none';
+      setTimeout(() => {
+        correctFeedback.style.animation = 'popFeedback 0.6s ease';
+      }, 10);
+    }
+
+    function endGame() {
+      gameActive = false;
+      clearInterval(timerInterval);
+      
+      gameInput.disabled = true;
+      gameInput.value = '';
+      
+      finalScore.textContent = score;
+      
+      // Check if new high score
+      isNewHighScore = score > currentHighScore || highScores.length === 0;
+      
+      if (isNewHighScore && score > 0) {
+        resultEmoji.textContent = '🏆';
+        resultMessage.innerHTML = '🎉 สถิติใหม่! คะแนนสูงสุด! 🎉';
+        nameInputContainer.style.display = 'block';
+        playAgainButton.style.display = 'none';
+        playerNameInput.value = '';
+        playerNameInput.style.borderColor = '#667eea';
+      } else if (score > 0) {
+        resultEmoji.textContent = '🎉';
+        resultMessage.innerHTML = 'เก่งมาก!<br>ไปรับรางวัลได้เลย! 🎁';
+        nameInputContainer.style.display = 'block';
+        playAgainButton.style.display = 'none';
+        playerNameInput.value = '';
+        playerNameInput.style.borderColor = '#667eea';
+      } else {
+        resultEmoji.textContent = '😅';
+        resultMessage.innerHTML = 'ลองใหม่อีกครั้งนะ!<br>คุณทำได้แน่นอน!';
+        nameInputContainer.style.display = 'none';
+        playAgainButton.style.display = 'block';
+      }
+      
+      displayHighScores();
+      resultModal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      resultModal.style.display = 'none';
+      resetGame();
+    }
+
+    function resetGame() {
+      score = 0;
+      timeLeft = 30;
+      gameActive = false;
+      
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+      wordDisplay.textContent = 'กดปุ่มเริ่มเกม';
+      
+      gameInput.disabled = true;
+      gameInput.value = '';
+      
+      startButton.style.display = 'block';
+      restartButton.style.display = 'none';
+      
+      if (timerInterval) {
+        clearInterval(timerInterval);
+      }
+    }
+
+    function showConfirmClear() {
+      if (highScores.length === 0) {
+        return;
+      }
+      document.getElementById('confirmClearModal').style.display = 'flex';
+    }
+
+    function closeConfirmClear() {
+      document.getElementById('confirmClearModal').style.display = 'none';
+    }
+
+    async function confirmClearScores() {
+      const confirmButton = document.querySelector('.confirm-yes');
+      confirmButton.innerHTML = '<span class="loading-spinner"></span>';
+      confirmButton.disabled = true;
+
+      const deletePromises = highScores.map(score => window.dataSdk.delete(score));
+      await Promise.all(deletePromises);
+
+      closeConfirmClear();
+      confirmButton.innerHTML = 'ลบทั้งหมด';
+      confirmButton.disabled = false;
+    }
+
+    startButton.addEventListener('click', startGame);
+    restartButton.addEventListener('click', resetGame);
+
+    gameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        checkWord();
+      }
+    });
+
+    playerNameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        saveHighScore();
+      }
+    });
+
+    // Initialize on page load
+    initializeDataSDK();
+
+    async function onConfigChange(config) {
+      document.getElementById('gameTitle').textContent = 
+        config.game_title || defaultConfig.game_title;
+      document.getElementById('gameSubtitle').textContent = 
+        config.game_subtitle || defaultConfig.game_subtitle;
+      document.getElementById('instructionText').textContent = 
+        config.instruction_text || defaultConfig.instruction_text;
+      document.getElementById('startButton').textContent = 
+        config.start_button_text || defaultConfig.start_button_text;
+      document.getElementById('restartButton').textContent = 
+        config.restart_button_text || defaultConfig.restart_button_text;
+      document.getElementById('restartButtonText2').textContent = 
+        config.restart_button_text || defaultConfig.restart_button_text;
+
+      const bgStart = config.background_gradient_start || defaultConfig.background_gradient_start;
+      const bgMiddle = config.background_gradient_middle || defaultConfig.background_gradient_middle;
+      const bgEnd = config.background_gradient_end || defaultConfig.background_gradient_end;
+      document.querySelector('.game-wrapper').style.background = 
+        `linear-gradient(135deg, ${bgStart} 0%, ${bgMiddle} 50%, ${bgEnd} 100%)`;
+
+      const titleColor = config.title_color || defaultConfig.title_color;
+      document.querySelector('.game-title').style.background = 
+        `linear-gradient(135deg, ${titleColor} 0%, ${bgMiddle} 100%)`;
+      document.querySelector('.game-title').style.webkitBackgroundClip = 'text';
+      document.querySelector('.game-title').style.backgroundClip = 'text';
+
+      const wordColor = config.word_color || defaultConfig.word_color;
+      document.querySelector('.word-display').style.color = wordColor;
+
+      const btnPrimary = config.button_primary_color || defaultConfig.button_primary_color;
+      document.querySelector('.start-button').style.background = 
+        `linear-gradient(135deg, ${btnPrimary} 0%, ${bgMiddle} 100%)`;
+
+      const btnSecondary = config.button_secondary_color || defaultConfig.button_secondary_color;
+      const restartButtons = document.querySelectorAll('.restart-button');
+      restartButtons.forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${btnSecondary} 0%, #f5576c 100%)`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_gradient_start || defaultConfig.background_gradient_start,
+              set: (value) => {
+                config.background_gradient_start = value;
+                window.elementSdk.setConfig({ background_gradient_start: value });
+              }
+            },
+            {
+              get: () => config.background_gradient_middle || defaultConfig.background_gradient_middle,
+              set: (value) => {
+                config.background_gradient_middle = value;
+                window.elementSdk.setConfig({ background_gradient_middle: value });
+              }
+            },
+            {
+              get: () => config.word_color || defaultConfig.word_color,
+              set: (value) => {
+                config.word_color = value;
+                window.elementSdk.setConfig({ word_color: value });
+              }
+            },
+            {
+              get: () => config.button_primary_color || defaultConfig.button_primary_color,
+              set: (value) => {
+                config.button_primary_color = value;
+                window.elementSdk.setConfig({ button_primary_color: value });
+              }
+            },
+            {
+              get: () => config.button_secondary_color || defaultConfig.button_secondary_color,
+              set: (value) => {
+                config.button_secondary_color = value;
+                window.elementSdk.setConfig({ button_secondary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["game_title", config.game_title || defaultConfig.game_title],
+          ["game_subtitle", config.game_subtitle || defaultConfig.game_subtitle],
+          ["instruction_text", config.instruction_text || defaultConfig.instruction_text],
+          ["start_button_text", config.start_button_text || defaultConfig.start_button_text],
+          ["restart_button_text", config.restart_button_text || defaultConfig.restart_button_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b986973843b731c',t:'MTc2NzY3MzExMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<button class="home-btn" onclick="location.href='Profile.html'">
+⬅ กลับหน้าหลัก
+</button>
